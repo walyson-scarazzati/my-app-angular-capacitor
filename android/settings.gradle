@@ -1,0 +1,16 @@
+include ':app'
+
+def capacitorPluginsDir = file('capacitor-cordova-android-plugins')
+if (capacitorPluginsDir.exists()) {
+	include ':capacitor-cordova-android-plugins'
+	project(':capacitor-cordova-android-plugins').projectDir = capacitorPluginsDir
+} else {
+	println("[capacitor] Missing android/capacitor-cordova-android-plugins. Run 'npx cap sync android' from the web project root.")
+}
+
+def capacitorSettingsFile = file('capacitor.settings.gradle')
+if (capacitorSettingsFile.exists()) {
+	apply from: capacitorSettingsFile
+} else {
+	println("[capacitor] Missing android/capacitor.settings.gradle. Run 'npx cap sync android' from the web project root.")
+}
